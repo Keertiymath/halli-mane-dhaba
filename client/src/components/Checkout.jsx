@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { inr, computeBill } from '../lib/pricing.js';
 import { RESTAURANT } from '../data/menu.js';
-import { createOrder, verifyPayment, confirmCod } from '../lib/api.js';
+import { createOrder, verifyPayment, confirmCod, getHealth } from '../lib/api.js';
 
 const EMPTY = { name: '', phone: '', address: '', landmark: '', notes: '', mode: 'delivery', payment: 'online' };
 
@@ -11,6 +11,8 @@ export default function Checkout({ lines, couponCode, onBack, onSuccess }) {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [demoMode, setDemoMode] = useState(false);
+  useEffect(() => { getHealth().then((h) => setDemoMode(!!h.demo)).catch(() => {}); }, []);
   const bill = computeBill(lines, couponCode);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -106,10 +108,16 @@ export default function Checkout({ lines, couponCode, onBack, onSuccess }) {
           <label>Cooking instructions (optional)<input value={form.notes} onChange={set('notes')} placeholder="Less spicy, no onion..." /></label>
 
           <h2>Payment</h2>
+          {demoMode && (
+            <p className="demo-banner">
+              <strong>Test mode:</strong> online payments are simulated and no money is collected.
+              Add your Razorpay keys to <code>server/.env</code> to accept real UPI, QR, card and net banking payments.
+            </p>
+          )}
           <div className="pay-options">
             <label className={'pay' + (form.payment === 'online' ? ' on' : '')}>
               <input type="radio" name="payment" checked={form.payment === 'online'} onChange={() => setForm({ ...form, payment: 'online' })} />
-              <span><strong>Pay online</strong><small>UPI · Cards · Net banking · Wallets (Razorpay)</small></span>
+              <span><strong>Pay online{demoMode ? ' (test)' : ''}</strong><small>UPI / QR · Cards · Net banking · Wallets (Razorpay)</small></span>
             </label>
             <label className={'pay' + (form.payment === 'cod' ? ' on' : '')}>
               <input type="radio" name="payment" checked={form.payment === 'cod'} onChange={() => setForm({ ...form, payment: 'cod' })} />
