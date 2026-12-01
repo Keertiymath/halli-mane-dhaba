@@ -150,11 +150,10 @@ export const RESTAURANT = {
   deliveryTime: '30-40 min',
   costForTwo: 400,
   cuisines: ['North Karnataka', 'Dhaba', 'Biryani', 'Tandoor'],
-  // Update these with the real details before going live
-  area: 'Karnataka',
-  address: 'Halli Mane Dhaba, Main Road, Karnataka',
-  hours: '11am – 11pm (Today)',
-  phone: '+91 00000 00000',
+  area: 'Garag, Dharwad',
+  address: 'Near Police Station, Bailhongal Road, Garag, Dharwad 581105',
+  hours: '11am – 11pm (Today)', // update if your timings differ
+  phone: '+91 81971 69878',
   // Photos shown beside the restaurant name (ids from the MENU list)
   heroPhotos: ['chicken-biryani', 'chicken-tandoori', 'paneer-makhanwala', 'butter-naan'],
   deliveryFee: 30,
