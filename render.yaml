@@ -1,0 +1,26 @@
+# One-click hosting on Render (https://render.com).
+# New -> Blueprint -> pick this repo. Render reads this file and creates the service.
+# After the first deploy the app is live at https://halli-mane-dhaba.onrender.com
+# and you can attach www.hallimanedhaba.com under Settings -> Custom Domains.
+services:
+  - type: web
+    name: halli-mane-dhaba
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run install:all && npm run build
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.19.0
+      - key: PORT
+        value: 10000
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: RAZORPAY_KEY_ID
+        sync: false   # paste in the Render dashboard
+      - key: RAZORPAY_KEY_SECRET
+        sync: false   # paste in the Render dashboard
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false

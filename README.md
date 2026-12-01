@@ -69,12 +69,29 @@ Item ids are in `client/src/data/menu.js`. Replace stock photos with real ones b
 `GET http://localhost:4000/api/admin/orders?key=<ADMIN_KEY>` lists all orders, newest first.
 Orders are stored in `server/data/orders.json`.
 
-## Deploy
+## Put it on the internet (www.hallimanedhaba.com)
 
-- **Frontend + API on one server** (Render, Railway, a VPS): run `npm run build` then
-  `npm start --prefix server`. The server serves the built client from `client/dist`.
-- **Split**: deploy `client/` to Vercel/Netlify and `server/` anywhere Node runs, then set
-  `CLIENT_ORIGIN` in `.env` and proxy `/api` to the server.
+1. **Host the app on Render** (free tier is enough to start):
+   - Sign up at https://render.com with your GitHub account.
+   - Click **New → Blueprint**, choose the `halli-mane-dhaba` repo. Render reads `render.yaml`
+     and builds the app. First deploy takes 3–5 minutes.
+   - Open the service → **Environment** and paste `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
+   - The app is now live at `https://halli-mane-dhaba.onrender.com`.
+2. **Buy the domain** (about ₹800–1,500 per year) from GoDaddy, Namecheap, Hostinger or
+   Google Domains via Squarespace. Search for `hallimanedhaba.com` (or `.in`).
+3. **Connect the domain**: in Render open the service → **Settings → Custom Domains → Add**,
+   enter `www.hallimanedhaba.com` and `hallimanedhaba.com`. Render shows two DNS records
+   (a CNAME for `www` and an A record for the root). Add them in your domain provider's DNS
+   page. HTTPS is issued automatically; it works within an hour.
+4. Give Razorpay the same URL in **Account & Settings → Website details**.
+
+Notes: on Render's free tier the service sleeps after 15 minutes without visitors and takes
+about 30 seconds to wake, and `server/data/orders.json` is wiped on each deploy. Upgrade to the
+Starter plan (about ₹600/month) for an always-on server, and ask for a database if you want
+orders kept permanently.
+
+Other options: Railway works the same way; or deploy `client/` to Vercel/Netlify and `server/`
+anywhere Node runs, then set `CLIENT_ORIGIN` in `.env` and proxy `/api` to the server.
 
 ## Notes from the printed menu
 
