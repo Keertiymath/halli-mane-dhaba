@@ -6,6 +6,7 @@ import RestaurantHero from './components/RestaurantHero.jsx';
 import OffersStrip from './components/OffersStrip.jsx';
 import CategoryNav from './components/CategoryNav.jsx';
 import MenuSection from './components/MenuSection.jsx';
+import Overview from './components/Overview.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import Checkout from './components/Checkout.jsx';
 import OrderSuccess from './components/OrderSuccess.jsx';
@@ -31,7 +32,7 @@ export default function App() {
   const bill = computeBill(lines, couponCode);
 
   const add = (item, size) => {
-    const key = size ? lineKey(item.id, size.label) : item.key;
+    const key = lineKey(item.id, size.label);
     setCart((c) => {
       const prev = c[key];
       const line = prev
@@ -41,7 +42,7 @@ export default function App() {
     });
   };
   const remove = (item, size) => {
-    const key = size ? lineKey(item.id, size.label) : item.key;
+    const key = lineKey(item.id, size.label);
     setCart((c) => {
       const prev = c[key];
       if (!prev) return c;
@@ -61,13 +62,19 @@ export default function App() {
     return MENU.filter((m) => (!vegOnly || m.veg) && (!q || m.name.toLowerCase().includes(q) || m.desc?.toLowerCase().includes(q)));
   }, [query, vegOnly]);
 
+  const counts = useMemo(() => {
+    const c = {};
+    for (const m of filtered) c[m.category] = (c[m.category] || 0) + 1;
+    return c;
+  }, [filtered]);
+
   // highlight the category currently in view
   useEffect(() => {
     if (view !== 'menu') return;
     const els = document.querySelectorAll('.menu-section');
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActiveCat(e.target.dataset.cat)),
-      { rootMargin: '-45% 0px -50% 0px' }
+      { rootMargin: '-30% 0px -60% 0px' }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -92,26 +99,33 @@ export default function App() {
     <>
       <Header query={query} onQuery={setQuery} cartCount={count} onCartOpen={() => setCartOpen(true)} />
       <RestaurantHero />
-      <OffersStrip appliedCode={couponCode} onApply={applyCoupon} />
-      <CategoryNav categories={CATEGORIES} activeId={activeCat} vegOnly={vegOnly} onVegToggle={setVegOnly} />
 
-      <main className="container menu">
-        {filtered.length === 0 && <p className="empty-search">No dishes match "{query}". Try "biryani" or "paneer".</p>}
-        {CATEGORIES.map((c) => (
-          <MenuSection
-            key={c.id}
-            category={c}
-            items={filtered.filter((m) => m.category === c.id)}
-            cart={cart}
-            onAdd={add}
-            onRemove={remove}
-          />
-        ))}
+      <main className="container" id="order">
+        <OffersStrip appliedCode={couponCode} onApply={applyCoupon} />
+
+        <div className="order-layout">
+          <CategoryNav categories={CATEGORIES} counts={counts} activeId={activeCat} vegOnly={vegOnly} onVegToggle={setVegOnly} />
+          <div className="menu">
+            {filtered.length === 0 && <p className="empty-search">No dishes match "{query}". Try "biryani" or "paneer".</p>}
+            {CATEGORIES.map((c) => (
+              <MenuSection
+                key={c.id}
+                category={c}
+                items={filtered.filter((m) => m.category === c.id)}
+                cart={cart}
+                onAdd={add}
+                onRemove={remove}
+              />
+            ))}
+          </div>
+        </div>
+
+        <Overview />
       </main>
 
       <footer className="footer">
         <div className="container">
-          <strong>Halli Mane Dhaba</strong> · Authentic Family Restaurant & Dhaba · All prices in INR, inclusive of applicable taxes at billing.
+          <strong>Halli Mane Dhaba</strong> · Authentic Family Restaurant & Dhaba · All prices in INR.
         </div>
       </footer>
 

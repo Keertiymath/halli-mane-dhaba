@@ -145,9 +145,18 @@ export const RESTAURANT = {
   tagline: 'Authentic Family Restaurant & Dhaba',
   rating: 4.4,
   ratingCount: '1.2K',
+  deliveryRating: 4.2,
+  deliveryRatingCount: '3.4K',
   deliveryTime: '30-40 min',
   costForTwo: 400,
   cuisines: ['North Karnataka', 'Dhaba', 'Biryani', 'Tandoor'],
+  // Update these with the real details before going live
+  area: 'Karnataka',
+  address: 'Halli Mane Dhaba, Main Road, Karnataka',
+  hours: '11am – 11pm (Today)',
+  phone: '+91 00000 00000',
+  // Photos shown beside the restaurant name (ids from the MENU list)
+  heroPhotos: ['chicken-biryani', 'chicken-tandoori', 'paneer-makhanwala', 'butter-naan'],
   deliveryFee: 30,
   freeDeliveryAbove: 499,
   gstPercent: 5,

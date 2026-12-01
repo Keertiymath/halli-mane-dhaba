@@ -4,19 +4,21 @@ export default function Header({ query, onQuery, cartCount, onCartOpen }) {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a className="brand" href="#top">
+        <a className="brand" href="#top" aria-label={RESTAURANT.name}>
           <span className="brand-mark">HM</span>
-          <span>
-            <strong>{RESTAURANT.name}</strong>
-            <small>{RESTAURANT.tagline}</small>
-          </span>
+          <strong>{RESTAURANT.name}</strong>
         </a>
-        <div className="search">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+        <div className="searchbar">
+          <span className="loc">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            {RESTAURANT.area}
+          </span>
+          <span className="divider" />
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className="search-ico"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Search for biryani, paneer, naan..."
+            placeholder="Search for dishes"
             aria-label="Search menu"
           />
           {query && <button className="link" onClick={() => onQuery('')}>Clear</button>}

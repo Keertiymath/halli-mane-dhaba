@@ -1,19 +1,20 @@
-export default function CategoryNav({ categories, activeId, vegOnly, onVegToggle }) {
+export default function CategoryNav({ categories, counts, activeId, vegOnly, onVegToggle }) {
+  const visible = categories.filter((c) => counts[c.id] > 0);
   return (
-    <nav className="catnav">
-      <div className="container catnav-inner">
-        <label className="veg-toggle">
-          <input type="checkbox" checked={vegOnly} onChange={(e) => onVegToggle(e.target.checked)} />
-          <span className="veg-dot" /> Veg only
-        </label>
-        <div className="catnav-scroll">
-          {categories.map((c) => (
-            <a key={c.id} href={'#cat-' + c.id} className={'chip' + (activeId === c.id ? ' active' : '')}>
-              {c.emoji} {c.name}
-            </a>
-          ))}
-        </div>
-      </div>
-    </nav>
+    <aside className="catnav">
+      <label className="veg-toggle">
+        <input type="checkbox" checked={vegOnly} onChange={(e) => onVegToggle(e.target.checked)} />
+        <span className="switch" />
+        <span className="veg-dot" /> Veg Only
+      </label>
+      <nav className="catlist" aria-label="Menu categories">
+        {visible.map((c) => (
+          <a key={c.id} href={'#cat-' + c.id} className={'catlink' + (activeId === c.id ? ' active' : '')}>
+            <span>{c.name}</span>
+            <small>{counts[c.id]}</small>
+          </a>
+        ))}
+      </nav>
+    </aside>
   );
 }
